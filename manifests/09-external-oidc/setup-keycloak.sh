@@ -127,9 +127,14 @@ KEYCLOAK_HOSTNAME="keycloak-${KEYCLOAK_NS}.${CLUSTER_DOMAIN}"
 # because PostgreSQL is already initialized with it.
 if ! oc get secret keycloak-db-secret -n "$KEYCLOAK_NS" &>/dev/null; then
     log_info "Creating keycloak-db-secret with a random password"
+    KEYCLOAK_DB_PASSWORD=$(openssl rand -base64 16 | tr -d '=+/')
+    if [ -z "$KEYCLOAK_DB_PASSWORD" ]; then
+        log_error "Could not generate the Keycloak DB password (is openssl installed?)"
+        exit 1
+    fi
     oc create secret generic keycloak-db-secret -n "$KEYCLOAK_NS" \
         --from-literal=username=keycloak \
-        --from-literal=password="$(openssl rand -base64 16 | tr -d '=+/')" \
+        --from-literal=password="${KEYCLOAK_DB_PASSWORD}" \
         --from-literal=dbname=keycloak
 fi
 

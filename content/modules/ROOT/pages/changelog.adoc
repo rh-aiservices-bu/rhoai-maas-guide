@@ -14,7 +14,7 @@ Each entry links to its pull request for full details.
 
 === Fixes
 
-* *Single-Phase Runs and Missing Flags* - Phase 3 said `--from-phase 3` runs only that phase, but `--to-phase` defaults to 8, so it ran phases 3 to 8. It now uses `--from-phase 3 --to-phase 3`. The `--to-phase` and `--catalog-source` flags are now documented in Automated Setup and the README. (link:{repo-url}/pull/214[#214])
+* *Single-Phase Runs and Missing Flags* - Phase 3 said `--from-phase 3` runs only that phase, but `--to-phase` defaults to 8, so it ran all the later phases too. It now uses `--from-phase 3 --to-phase 3`. The `--to-phase` and `--catalog-source` flags are now documented in Automated Setup and the README. (link:{repo-url}/pull/214[#214])
 
 * *Keycloak DB Password Out of Git* - The Keycloak PostgreSQL password was committed as `keycloak`. `setup-keycloak.sh` now creates `keycloak-db-secret` with a random password, only if it does not exist yet, and the External OIDC page has the manual `oc create secret` step. (link:{repo-url}/pull/214[#214])
 

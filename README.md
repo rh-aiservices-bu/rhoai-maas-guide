@@ -89,7 +89,7 @@ Resume from a specific phase after a failure:
 ./scripts/setup-maas.sh --from-phase 4
 ```
 
-Run only one phase (`--from-phase` alone runs every phase after it too):
+Run only one phase (`--from-phase` alone runs every later phase too, optional phases 7 and 8 still need their `--with-*` flags):
 
 ```bash
 ./scripts/setup-maas.sh --from-phase 3 --to-phase 3
