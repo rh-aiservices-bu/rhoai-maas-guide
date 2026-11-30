@@ -19,7 +19,7 @@ The MaaS platform requires a PostgreSQL database before the RHOAI operator can f
 . *PostgreSQL database* - stores API key metadata (hashed tokens, subscription bindings, expiration, revocation state).
 . *PostgreSQL secrets* - `postgres-creds` (DB credentials) and `maas-db-config` (connection URL consumed by maas-api).
 
-TIP: If you prefer the fully automated path, see xref:quick-start.adoc[Automated Setup]. To run only this phase automatically: `./scripts/setup-maas.sh --from-phase 3`
+TIP: If you prefer the fully automated path, see xref:quick-start.adoc[Automated Setup]. To run only this phase automatically: `./scripts/setup-maas.sh --from-phase 3 --to-phase 3`
 
 == Manual setup
 

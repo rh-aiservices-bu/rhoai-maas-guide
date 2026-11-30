@@ -49,9 +49,17 @@ This runs Phases 0-6 automatically. The script detects what's already installed 
 | RHOAI version: `3.4` or `3.5`. Auto-detects if already installed.
 | `3.5`
 
+| `--catalog-source <s>`
+| CatalogSource to prefer for operator Subscriptions. Falls back to auto-detect if that catalog does not carry the package.
+| auto-detect, `redhat-operators` wins ties
+
 | `--from-phase <N>`
 | Start from phase N (0-8), skipping earlier phases
 | `0`
+
+| `--to-phase <N>`
+| Stop after phase N (0-8). Use with `--from-phase` to run a single phase.
+| `8`
 
 | `--skip-models`
 | Skip Phase 5 (model deployment)

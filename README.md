@@ -89,6 +89,18 @@ Resume from a specific phase after a failure:
 ./scripts/setup-maas.sh --from-phase 4
 ```
 
+Run only one phase (`--from-phase` alone runs every later phase too, optional phases 7 and 8 still need their `--with-*` flags):
+
+```bash
+./scripts/setup-maas.sh --from-phase 3 --to-phase 3
+```
+
+Prefer a specific CatalogSource for the operator Subscriptions (default: auto-detect):
+
+```bash
+./scripts/setup-maas.sh --catalog-source <catalog-name>
+```
+
 See the [Automated Setup](https://rh-aiservices-bu.github.io/rhoai-maas-guide/modules/main/quick-start.html) page for all options and usage patterns.
 
 ## Available Models

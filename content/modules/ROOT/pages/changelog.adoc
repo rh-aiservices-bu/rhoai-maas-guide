@@ -14,6 +14,10 @@ Each entry links to its pull request for full details.
 
 === Fixes
 
+* *Single-Phase Runs and Missing Flags* - Phase 3 said `--from-phase 3` runs only that phase, but `--to-phase` defaults to 8, so it ran all the later phases too. It now uses `--from-phase 3 --to-phase 3`. The `--to-phase` and `--catalog-source` flags are now documented in Automated Setup and the README. (link:{repo-url}/pull/214[#214])
+
+* *Keycloak DB Password Out of Git* - The Keycloak PostgreSQL password was committed as `keycloak`. `setup-keycloak.sh` now creates `keycloak-db-secret` with a random password, only if it does not exist yet, and the External OIDC page has the manual `oc create secret` step. (link:{repo-url}/pull/214[#214])
+
 * *Multi-arch PostgreSQL Image* - The PostgreSQL image was pinned to an amd64-only digest, so the guide could not run on ARM64 clusters. Now pinned to the multi-arch manifest list digest of the same image (amd64, arm64, s390x, ppc64le), and the disconnected mirror lists are updated too. (link:{repo-url}/pull/212[#212])
 
 * *OpenShift Gateway Setup README* - The optional bare-metal gateway setup README pointed at `manifests/04-maas-platform`, a directory that does not exist since the renumbering, listed the wrong envsubst placeholders, and never exported `MAAS_HOSTNAME` before rendering `route.yaml.tmpl`, so following it produced a Route with an empty host. The `03-maas-platform` README also linked to a dead docs page. (link:{repo-url}/pull/211[#211])

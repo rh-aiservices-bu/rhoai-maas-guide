@@ -71,6 +71,20 @@ oc get csv -n maas-keycloak -w
 
 === Deploy Keycloak and PostgreSQL
 
+Create the database secret first. The password is not stored in git. If the secret already exists (for example on a re-run), keep it and skip this step, because PostgreSQL is already initialized with that password:
+
+[source,bash]
+----
+KEYCLOAK_DB_PASSWORD=$(openssl rand -base64 16 | tr -d '=+/')
+
+oc create secret generic keycloak-db-secret -n maas-keycloak \
+  --from-literal=username=keycloak \
+  --from-literal=password="${KEYCLOAK_DB_PASSWORD}" \
+  --from-literal=dbname=keycloak
+----
+
+Then deploy the instance:
+
 [source,bash]
 ----
 oc apply -k manifests/09-external-oidc/keycloak/instance/

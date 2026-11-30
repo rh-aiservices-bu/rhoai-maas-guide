@@ -123,6 +123,21 @@ log_step "Step 3: Deploying Keycloak instance (PostgreSQL + Keycloak + realm)"
 CLUSTER_DOMAIN=$(oc get ingresses.config/cluster -o jsonpath='{.spec.domain}')
 KEYCLOAK_HOSTNAME="keycloak-${KEYCLOAK_NS}.${CLUSTER_DOMAIN}"
 
+# The DB password is not stored in git. Create it once and keep it on re-runs,
+# because PostgreSQL is already initialized with it.
+if ! oc get secret keycloak-db-secret -n "$KEYCLOAK_NS" &>/dev/null; then
+    log_info "Creating keycloak-db-secret with a random password"
+    KEYCLOAK_DB_PASSWORD=$(openssl rand -base64 16 | tr -d '=+/')
+    if [ -z "$KEYCLOAK_DB_PASSWORD" ]; then
+        log_error "Could not generate the Keycloak DB password (is openssl installed?)"
+        exit 1
+    fi
+    oc create secret generic keycloak-db-secret -n "$KEYCLOAK_NS" \
+        --from-literal=username=keycloak \
+        --from-literal=password="${KEYCLOAK_DB_PASSWORD}" \
+        --from-literal=dbname=keycloak
+fi
+
 oc apply -k "$SCRIPT_DIR/keycloak/instance/"
 
 # Set the hostname so the RHBK operator creates an Ingress with a host,
