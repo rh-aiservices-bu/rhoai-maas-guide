@@ -148,7 +148,7 @@ IMPORTANT: This guide is not a replacement for the official ...
 
 == Prerequisites
 == Overview
-TIP: ... To run only this phase automatically: `./scripts/setup-maas.sh --from-phase N`
+TIP: ... To run only this phase automatically: `./scripts/setup-maas.sh --from-phase N --to-phase N`
 == Manual setup
 === Step 1: ...
 == Verify
