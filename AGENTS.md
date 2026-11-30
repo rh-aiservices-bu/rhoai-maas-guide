@@ -42,6 +42,7 @@ Write like an engineer who tested it on a real cluster.
 - Give numbers, not adjectives: "*15 of 15* checks passed", "idles at 145-271m", "brought it back to `minReplicas: 2` in ten seconds".
 - Explain the why in one or two sentences, then show the command.
 - Say what was *not* tested.
+- Never invent command output, versions or test results. Paste real output from a cluster, or leave a clear TODO and say so in the PR.
 - No marketing words, no filler ("simply", "seamlessly", "powerful", "robust", "leverage"), no emojis.
 - No em-dashes. Use a spaced hyphen ` - ` or split the sentence.
 - Bold with `*word*` only for the one word that matters in a sentence: "there is *one* CSV".
@@ -186,6 +187,8 @@ Tracked as link:...[RHOAIENG-NNNNN^].   (when there is a Jira)
   ```asciidoc
   * *Short Title* - What changed and why it matters, in a few sentences. (link:{repo-url}/pull/NNN[#NNN])
   ```
+
+  Open the PR first, then add the changelog entry with the real number in a second commit.
 
 - Update the tables in `README.md` if you add a phase, a reference page, a script or a model.
 - If you change what a script or manifest does, update the page that documents it in the same PR, and the other way around.
