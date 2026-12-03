@@ -329,6 +329,9 @@ MODELS_RESPONSE=$(curl -sk --connect-timeout 10 --max-time 30 \
     -H "Authorization: Bearer ${API_KEY}")
 MODEL_COUNT=$(echo "$MODELS_RESPONSE" | jq '.data | length' 2>/dev/null || echo "0")
 MODEL_URL=$(echo "$MODELS_RESPONSE" | jq -r '.data[0].url // empty' 2>/dev/null)
+MODEL_URL="${MODEL_URL%/}"
+# Use the id from the list. On 3.5 it is the canonical id (publishers/llm/models/facebook/opt-125m), the short id returns 404
+MODEL_ID=$(echo "$MODELS_RESPONSE" | jq -r '.data[0].id // empty' 2>/dev/null)
 ```
 
 - PASS if MODEL_COUNT > 0
@@ -342,7 +345,7 @@ INFERENCE_RESPONSE=$(curl -sk --connect-timeout 10 --max-time 60 \
     "${MODEL_URL}/v1/chat/completions" \
     -H "Authorization: Bearer ${API_KEY}" \
     -H "Content-Type: application/json" \
-    -d '{"model":"facebook/opt-125m","messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}')
+    -d "{\"model\":\"${MODEL_ID}\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hello\"}],\"max_tokens\":20}")
 INFERENCE_CODE=$(echo "$INFERENCE_RESPONSE" | tail -1)
 INFERENCE_BODY=$(echo "$INFERENCE_RESPONSE" | sed '$d')
 ```
@@ -412,15 +415,18 @@ GW_STATUS=$(oc get gateway maas-default-gateway -n openshift-ingress -o jsonpath
 
 # Key deployments available
 PG_AVAIL=$(oc get deployment postgres -n redhat-ods-applications -o jsonpath='{.status.availableReplicas}' 2>/dev/null || echo "0")
-API_AVAIL=$(oc get deployment maas-api -n redhat-ods-applications -o jsonpath='{.status.availableReplicas}' 2>/dev/null || echo "0")
+# maas-api is in redhat-ai-gateway-infra on 3.5+, redhat-ods-applications on 3.4
+API_AVAIL=$(oc get deployment maas-api -n redhat-ai-gateway-infra -o jsonpath='{.status.availableReplicas}' 2>/dev/null)
+[ -z "$API_AVAIL" ] && API_AVAIL=$(oc get deployment maas-api -n redhat-ods-applications -o jsonpath='{.status.availableReplicas}' 2>/dev/null || echo "0")
 CTRL_AVAIL=$(oc get deployment maas-controller -n redhat-ods-applications -o jsonpath='{.status.availableReplicas}' 2>/dev/null || echo "0")
 AUTH_AVAIL=$(oc get deployment authorino -n kuadrant-system -o jsonpath='{.status.availableReplicas}' 2>/dev/null || echo "0")
 
-# ModelsAsServiceReady
-MAAS_READY=$(oc get datasciencecluster default-dsc -o jsonpath='{.status.conditions[?(@.type=="ModelsAsServiceReady")].status}' 2>/dev/null || echo "UNKNOWN")
+# ModelsAsAServiceReady on 3.5+, ModelsAsServiceReady on 3.4
+MAAS_READY=$(oc get datasciencecluster default-dsc -o jsonpath='{.status.conditions[?(@.type=="ModelsAsAServiceReady")].status}' 2>/dev/null)
+[ -z "$MAAS_READY" ] && MAAS_READY=$(oc get datasciencecluster default-dsc -o jsonpath='{.status.conditions[?(@.type=="ModelsAsServiceReady")].status}' 2>/dev/null || echo "UNKNOWN")
 ```
 
-- PASS for each value that matches expected (Gateway=True, each deployment >= 1, ModelsAsServiceReady=True)
+- PASS for each value that matches expected (Gateway=True, each deployment >= 1, MAAS_READY=True)
 - FAIL for each mismatch
 
 #### Content Check 5: Operator CSV Status (01-prerequisites.adoc)
