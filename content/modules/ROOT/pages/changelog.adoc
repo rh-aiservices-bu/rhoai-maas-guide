@@ -12,7 +12,7 @@ Each entry links to its pull request for full details.
 
 === Fixes
 
-* *Dashboard Flags Support Status* - Dropped the three Developer Preview agent flags and the no-op `promptManagement` flag from `odh-dashboard-config.yaml`, marked the remaining flags as Technology Preview, and corrected the Phase 4 note: on RHOAI 3.5.4 the flags changed 0 deployments and 0 `DataScienceCluster` fields, they only show or hide dashboard features. (link:{repo-url}/pull/217[#217])
+* *Dashboard Flags Support Status* - Dropped the three Developer Preview agent flags and `promptManagement` (already `true` by default) from `odh-dashboard-config.yaml`, marked the remaining flags as Technology Preview, and corrected the Phase 4 note: on RHOAI 3.5.4 the flags changed 0 deployments and 0 `DataScienceCluster` fields, they only show or hide dashboard features. (link:{repo-url}/pull/217[#217])
 
 == November 2026
 
