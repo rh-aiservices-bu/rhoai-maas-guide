@@ -262,7 +262,7 @@ refresh_rhoai_version() {
     [ "$installed" = "$RHOAI_MAJOR_MINOR" ] && return 0
 
     log_warn "RHOAI ${installed} is installed, but this run assumed ${RHOAI_MAJOR_MINOR}"
-    log_warn "  The channel in use does not publish ${RHOAI_MAJOR_MINOR} in this catalog."
+    log_warn "  The Subscription channel resolved to ${installed}, not ${RHOAI_MAJOR_MINOR} (check: oc get sub rhods-operator -n redhat-ods-operator)."
     log_warn "  Switching to the ${installed} code path (DSC fields differ between 3.4 and 3.5)."
     RHOAI_MAJOR_MINOR="$installed"
     IS_35_PLUS=false
@@ -697,9 +697,11 @@ for item in data.get('items',[]):
         if [ "${RESTORE_SUB:-false}" = true ]; then
             mv "$MANIFESTS_DIR/01-prerequisites/operators/rhoai-operator/subscription.yaml.bak" \
                "$MANIFESTS_DIR/01-prerequisites/operators/rhoai-operator/subscription.yaml"
-            run_cmd oc patch sub rhods-operator -n redhat-ods-operator \
-                --type merge -p '{"spec":{"channel":"stable-3.x"}}'
-            log_info "Restored RHOAI subscription to channel: stable-3.x"
+            # Restore only the local file. The live Subscription stays on stable-3.4:
+            # stable-3.x resolves to 3.5 now, so patching it makes OLM upgrade the
+            # operator in the middle of a 3.4 install. To upgrade later, follow
+            # 12-platform-upgrade.adoc.
+            log_info "Restored local subscription.yaml (cluster stays on stable-3.4)"
         fi
     fi
 fi
