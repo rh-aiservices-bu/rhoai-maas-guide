@@ -8,9 +8,6 @@ metadata:
   namespace: redhat-ods-applications
 spec:
   dashboardConfig:
-    agentConfigManagement: true
-    agentOps: true
-    agentsCatalog: true
     automl: true
     autorag: true
     connectionTest: true
@@ -29,7 +26,6 @@ spec:
     mcpRegistry: true
     modelAsService: true
     observabilityDashboard: true
-    promptManagement: true
     vLLMDeploymentOnMaaS: true
   hardwareProfileOrder: []
   notebookController:

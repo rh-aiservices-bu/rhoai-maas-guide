@@ -8,7 +8,7 @@ Each entry links to its pull request for full details.
 
 === Features
 
-* *Additional Dashboard Config Flags* - The `odh-dashboard-config.yaml` manifest now enables 14 more RHOAI UI features proposed in #209: agent config management, agent ops, agents catalog, AutoML, AutoRAG, connection test, GenAI tracing, global project prompts, guardrails, LLMd templates, MCP catalog and registry, prompt management, and vLLM deployment on MaaS. All 14 were validated on RHOAI 3.5.4: they exist in the CRD schema, apply cleanly, survive operator reconciliation, and MaaS inference is unaffected. The Phase 4 page documents what each flag enables and warns that several of them switch matching `DataScienceCluster` components to `Managed`, adding roughly 10 deployments to `redhat-ods-applications`. (link:{repo-url}/pull/215[#215])
+* *Additional Dashboard Config Flags* - The `odh-dashboard-config.yaml` manifest now enables 10 more RHOAI UI features proposed in #209: AutoML, AutoRAG, connection test, GenAI tracing, global project prompts, guardrails, LLMd templates, MCP catalog and registry, and vLLM deployment on MaaS. All 10 were validated on RHOAI 3.5.4: they exist in the CRD schema, apply cleanly, survive operator reconciliation, and MaaS inference is unaffected. The Phase 4 page documents what each flag enables and that all of them are Technology Preview. (link:{repo-url}/pull/215[#215])
 
 == November 2026
 
