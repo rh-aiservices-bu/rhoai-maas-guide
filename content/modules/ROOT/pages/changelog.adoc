@@ -14,6 +14,8 @@ Each entry links to its pull request for full details.
 
 * *Dashboard Flags Support Status* - Dropped the three Developer Preview agent flags and `promptManagement` (already `true` by default) from `odh-dashboard-config.yaml`, marked the remaining flags as Technology Preview, and corrected the Phase 4 note: on RHOAI 3.5.4 the flags changed 0 deployments and 0 `DataScienceCluster` fields, they only show or hide dashboard features. (link:{repo-url}/pull/217[#217])
 
+* *RHOAI 3.4 Install Stays on 3.4* - `setup-maas.sh --rhoai-version 3.4` patched the live Subscription back to `stable-3.x` after the 3.4 CSV was ready. Now that `stable-3.x` resolves to 3.5, OLM upgraded `rhods-operator.3.4.6` to 3.5.4 in the middle of the install. The script now restores only the local manifest, so the cluster stays on `stable-3.4`; upgrading is the manual step in the 3.4 to 3.5 upgrade page. The version mismatch warning also says what the Subscription resolved to, instead of blaming the catalog. (link:{repo-url}/pull/218[#218])
+
 == November 2026
 
 === New Pages
