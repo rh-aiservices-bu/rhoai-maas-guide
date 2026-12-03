@@ -216,14 +216,11 @@ The manifest also enables additional RHOAI UI features on 3.5+. All of them are 
 |===
 | Flag | What it enables
 
-| `agentConfigManagement`, `agentOps`, `agentsCatalog`
-| Agent management UI (deploys `agent-ops-ui`)
-
 | `automl`
-| AutoML UI (deploys `automl-ui`)
+| AutoML UI
 
 | `autorag`
-| AutoRAG UI (deploys `autorag-ui`)
+| AutoRAG UI
 
 | `connectionTest`
 | Connection test button in data connection forms
@@ -232,7 +229,7 @@ The manifest also enables additional RHOAI UI features on 3.5+. All of them are 
 | GenAI tracing view in GenAI Studio
 
 | `globalProjectPrompts`
-| Global prompts shared across projects
+| Global prompts shared across projects (also needs an MLflow server and a global prompt namespace, see link:https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/managing_resources/customizing-the-dashboard#configuring-global-prompt-registry-namespaces_dashboard[Configure global prompt registry namespaces^])
 
 | `guardrails`
 | Guardrails configuration UI
@@ -241,18 +238,17 @@ The manifest also enables additional RHOAI UI features on 3.5+. All of them are 
 | LLMd serving templates
 
 | `mcpCatalog`, `mcpRegistry`
-| MCP catalog and registry views (no extra deployment on 3.5.4; `MCPLifecycleOperatorReady` stays `False`)
-
-| `promptManagement`
-| Prompt management UI
+| MCP catalog and registry views (no extra deployment on 3.5.4; `MCPLifecycleOperatorReady` stays `False`). To deploy MCP servers from the catalog you also need `mcplifecycleoperator: Managed` in the DSC, which this guide leaves `Removed`
 
 | `vLLMDeploymentOnMaaS`
 | vLLM deployment option for MaaS models (no extra deployment on 3.5.4)
 |===
 
-NOTE: Several of these flags (GenAI Studio, AutoML, AutoRAG, agent ops, MLflow, model registry) also switch the matching `DataScienceCluster` components to `Managed`, which deploys their operators and UIs in `redhat-ods-applications` - roughly 10 extra deployments. On a single-node cluster, check capacity with `oc adm top node` before enabling all of them. Dropping a flag back to `false` (or removing it) disables the UI tab; the already-deployed components are not removed until you set the matching DSC component to `Removed`.
+IMPORTANT: All flags in this table are *Technology Preview* features in RHOAI 3.5. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. The agent flags (`agentConfigManagement`, `agentOps`, `agentsCatalog`) are *Developer Preview* and are left out of the manifest on purpose. See the link:https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/managing_resources/customizing-the-dashboard[dashboard configuration options^] for the support status of each flag.
 
-These flags were validated on RHOAI 3.5.4: all 14 exist in the CRD schema, the dashboard reconciles them without errors, and MaaS inference is unaffected. See link:https://github.com/rh-aiservices-bu/rhoai-maas-guide/issues/209[#209^].
+NOTE: These flags only show or hide dashboard features. They do not change `DataScienceCluster` components or add deployments: applying them on RHOAI 3.5.4 changed *0* deployments and *0* DSC fields. UIs such as `automl-ui`, `autorag-ui` and `agent-ops-ui` are deployed by the Dashboard component from the DSC above, with or without the flags. All of these flags default to `false`. To hide a feature again, set its flag to `false` - removing it from the manifest only clears it when the flag was set by `oc apply` of this file.
+
+These flags were validated on RHOAI 3.5.4: all 10 exist in the CRD schema, the dashboard reconciles them without errors, and MaaS inference is unaffected. See link:https://github.com/rh-aiservices-bu/rhoai-maas-guide/issues/209[#209^].
 
 NOTE: The `maasAuthPolicies` flag was removed from the OdhDashboardConfig CRD in RHOAI 3.5. Do not include it in the manifest - the admission webhook will reject it.
 
