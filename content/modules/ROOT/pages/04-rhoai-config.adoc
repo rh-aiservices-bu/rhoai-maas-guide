@@ -210,6 +210,50 @@ Verify the following flags are set:
 
 IMPORTANT: The *External models* tab is a *Technology Preview* feature in RHOAI 3.5. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. The external models functionality itself (CRDs, CLI, gateway routing) is fully supported (GA). For CLI-based external model management, see xref:08-external-models.adoc[Phase 8: External Models].
 
+The manifest also enables additional RHOAI UI features on 3.5+. All of them are boolean fields in the `OdhDashboardConfig` CRD and require no extra operator subscriptions:
+
+[cols="1,3", options="header"]
+|===
+| Flag | What it enables
+
+| `agentConfigManagement`, `agentOps`, `agentsCatalog`
+| Agent management UI (deploys `agent-ops-ui`)
+
+| `automl`
+| AutoML UI (deploys `automl-ui`)
+
+| `autorag`
+| AutoRAG UI (deploys `autorag-ui`)
+
+| `connectionTest`
+| Connection test button in data connection forms
+
+| `genAiTracing`
+| GenAI tracing view in GenAI Studio
+
+| `globalProjectPrompts`
+| Global prompts shared across projects
+
+| `guardrails`
+| Guardrails configuration UI
+
+| `llmdTemplates`
+| LLMd serving templates
+
+| `mcpCatalog`, `mcpRegistry`
+| MCP catalog and registry views (no extra deployment on 3.5.4; `MCPLifecycleOperatorReady` stays `False`)
+
+| `promptManagement`
+| Prompt management UI
+
+| `vLLMDeploymentOnMaaS`
+| vLLM deployment option for MaaS models (no extra deployment on 3.5.4)
+|===
+
+NOTE: Several of these flags (GenAI Studio, AutoML, AutoRAG, agent ops, MLflow, model registry) also switch the matching `DataScienceCluster` components to `Managed`, which deploys their operators and UIs in `redhat-ods-applications` - roughly 10 extra deployments. On a single-node cluster, check capacity with `oc adm top node` before enabling all of them. Dropping a flag back to `false` (or removing it) disables the UI tab; the already-deployed components are not removed until you set the matching DSC component to `Removed`.
+
+These flags were validated on RHOAI 3.5.4: all 14 exist in the CRD schema, the dashboard reconciles them without errors, and MaaS inference is unaffected. See link:https://github.com/rh-aiservices-bu/rhoai-maas-guide/issues/209[#209^].
+
 NOTE: The `maasAuthPolicies` flag was removed from the OdhDashboardConfig CRD in RHOAI 3.5. Do not include it in the manifest - the admission webhook will reject it.
 
 == What this creates
