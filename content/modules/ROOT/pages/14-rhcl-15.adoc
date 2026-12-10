@@ -171,7 +171,7 @@ oc wait kuadrant/kuadrant -n kuadrant-system --for=condition=Ready --timeout=180
 
 == Issue 2: The Kuadrant Operator Runs Close to Its Memory Limit
 
-Tracked as link:https://redhat.atlassian.net/browse/CONNLINK-1878[CONNLINK-1878^], filed on RHCL 1.4.3 where the limit was 300Mi and the memory growth came from repeated Wasm EnvoyFilter reconciles.
+Filed as link:https://redhat.atlassian.net/browse/CONNLINK-1878[CONNLINK-1878^] (now closed, fixes in RHCL 1.5.1) on RHCL 1.4.3, where the limit was 300Mi and the memory growth came from repeated Wasm EnvoyFilter reconciles.
 
 === Symptoms
 
@@ -204,7 +204,7 @@ oc patch subscription rhcl-operator -n openshift-operators --type=merge -p '{
 
 The RHCL 1.5 CSV contains only this one Deployment, so the setting does not touch Authorino, Limitador or the MCP controller, which the operator deploys on its own.
 
-Fixed in RHCL 1.5.1 (December 2026): the kuadrant-operator memory fixes (upstream PRs #2398 and #2401) landed there. Keep the Subscription override on 1.4.x and 1.5.0, where the OOM behavior remains; it was confirmed that the operator still exceeds the 500Mi limit on 1.5.0 even on an idle cluster.
+RHCL 1.5.1 (December 2026) ships the kuadrant-operator memory fixes (upstream PRs #2398, EnvoyFilter determinism, and #2401, cache filtering). Upstream expects them to fix or at least reduce the problem, but this guide has not validated 1.5.1 yet. Keep the Subscription override on 1.4.x and 1.5.0, where the operator exceeds the 500Mi limit even on an idle cluster. On 1.5.1, check `oc adm top` under your normal load before you remove it.
 
 == Running the MCP Gateway Next to MaaS
 
