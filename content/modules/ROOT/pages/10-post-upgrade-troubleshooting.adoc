@@ -478,7 +478,7 @@ oc wait --for=condition=Available --timeout=120s \
 *Priority:* Blocker +
 *Status:* Closed - fixed in OSSM 3.4.3 / 3.3.8 / 3.2.10 / 3.1.13
 
-When two or more ext_proc filters are chained on the same Envoy listener, body data can be corrupted or truncated. The upstream fix landed in Envoy 1.37.1+ and was backported to OSSM 3.4.3, 3.3.8, 3.2.10 and 3.1.13 (released October 2026).
+When two or more ext_proc filters are chained on the same Envoy listener, body data can be corrupted or truncated. The upstream fix landed in Envoy 1.37.1+ and was backported to OSSM 3.4.3, 3.3.8, 3.2.10 and 3.1.13 (released October 2026). One related ext_proc fix (link:https://github.com/envoyproxy/envoy/pull/45355[envoy#45355^]) could not be backported to Envoy 1.36 or older, so only OSSM 3.4 and later carry the complete set. Its impact on {maas} was not tested here.
 
 The AI Gateway data plane requires chained ext_proc stages (pre-processing + main processing via Praxis). On OSSM builds older than those patch releases, model-level subscription enforcement through the data plane may be bypassed.
 
