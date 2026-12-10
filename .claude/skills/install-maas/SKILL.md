@@ -127,3 +127,7 @@ If a phase fails, the script reports what went wrong. Common fixes:
 ## Final Report
 
 The script ends with a summary: RHOAI version, MaaS API URL, Gateway status, health check, deployed models, and suggested next steps.
+
+## No names
+
+Never write a colleague's or a customer's name (people, companies, partners, accounts, customer cluster names) in anything you produce: guide pages, findings, the final report, commit messages, PR titles and descriptions, PR or review comments, the changelog, Jira issues or Jira comments. Say "a colleague" or "a customer", very generic, and cite the ticket when there is one. Before you push or post anything, grep the text for names and remove them.

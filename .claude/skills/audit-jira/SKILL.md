@@ -45,7 +45,7 @@ Status and fix version are not enough. Read the newest comments (`mcp__atlassian
 
 If the Atlassian MCP is not connected, stop and ask the user to connect it (`/mcp`). Do not read tokens from the keychain or call the MCP endpoint with curl.
 
-**Names stay in Jira.** Jira comments and descriptions name colleagues, and sometimes customers or partners (company names, account names, cluster names that identify a customer). Never copy a person's name or a customer name into a page, a commit message, a PR title or description, a PR or review comment, the changelog, or the audit report. Cite the ticket instead: "per the OSSM-15498 comments", not "per <person>'s comment". If a ticket is about one customer environment, describe the setup in generic terms ("a cluster behind an HTTP proxy"), never who runs it. Before you push or post anything, grep the diff and the PR text for every name you saw in the Jira output, and remove them.
+**No names, ever.** Jira issues and comments name colleagues, and sometimes customers or partners (people, companies, accounts, customer cluster names). Never write any of these names in anything you produce: guide pages, manifests, scripts, commit messages, PR titles and descriptions, PR or review comments, the changelog, Jira issues, Jira comments, or the audit report. Say "a colleague" or "a customer", very generic, and cite the ticket ("per the OSSM-15498 comments"). Describe a customer setup in generic terms ("a cluster behind an HTTP proxy"), never who runs it. Before you push or post anything, grep the text for every name you saw in Jira and remove it.
 
 Batch thoughtfully: one call per key, rate-limit friendly (34 keys is fine; do not parallelize past ~5 concurrent).
 
