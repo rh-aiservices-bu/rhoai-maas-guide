@@ -208,6 +208,7 @@ Tracked as link:...[RHOAIENG-NNNNN^].   (when there is a Jira)
 ## Git and pull requests
 
 - Never commit or push unless the user asks. No AI attribution anywhere: no `Co-Authored-By`, no "Generated with" footer.
+- No people names and no customer names anywhere: pages, manifests, scripts, commit messages, PR titles and descriptions, PR or review comments, changelog. This includes names you read in Jira comments (colleagues, customers, partners, customer cluster names). Cite the ticket, not the person ("per the OSSM-15498 comments"), and describe customer setups in generic terms. Grep the diff and the PR text for names before you push or post.
 - Branch names: `docs/<topic>`, `fix/<topic>`, `feat/<topic>`.
 - Commit messages: one line, 5 words max, lowercase, casual. No `feat:` / `fix:` / `docs:` prefixes. Example: `fix gateway readme and troubleshooting`.
 - PR description: a few plain sentences on what and why, then a short test plan. No long templated sections.
