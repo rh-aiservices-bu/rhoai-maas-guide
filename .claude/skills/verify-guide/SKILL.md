@@ -555,3 +555,7 @@ This list was built from 7 walkthroughs. The blind-spot checks target these spec
 - **Blind spot check 3 fails (OAuth unreachable)**: MetalLB IP collision. The MetalLB IP shares port 443 with the node, intercepting traffic.
 - **Check 8 fails on API key creation**: Try both `simulator-free` and `simulator-subscription` subscription names. The verify.sh creates its own subscription while the guide manifests use different names.
 - **Content check 1 fails on subscription names**: If verify.sh was the only thing that ran (no Phase 1), only `simulator-subscription` exists, not `simulator-free`. This is expected when using `--skip-install`.
+
+## No names
+
+Never write a colleague's or a customer's name (people, companies, partners, accounts, customer cluster names) in anything you produce: guide pages, findings, the final report, commit messages, PR titles and descriptions, PR or review comments, the changelog, Jira issues or Jira comments. Say "a colleague" or "a customer", very generic, and cite the ticket when there is one. Before you push or post anything, grep the text for names and remove them.
