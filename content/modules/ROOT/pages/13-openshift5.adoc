@@ -376,7 +376,7 @@ NOTE: Expect a short window right after deploying a model where requests still r
 [id=issue-7]
 == Issue 7: The Gateway HPA Sits at Maximum Replicas
 
-Tracked upstream as link:https://redhat.atlassian.net/browse/RHOAIENG-71755[RHOAIENG-71755^] (gateway resource workaround, open) and link:https://redhat.atlassian.net/browse/RHOAIENG-68589[RHOAIENG-68589^] (gateway OOMKill). Worked around in this repo, see below.
+Tracked upstream as link:https://redhat.atlassian.net/browse/RHOAIENG-71755[RHOAIENG-71755^] (gateway resource workaround, now in review) and link:https://redhat.atlassian.net/browse/RHOAIENG-68589[RHOAIENG-68589^] (gateway OOMKill). Worked around in this repo, see below.
 
 Not specific to {ocp-short} 5, but easy to miss and expensive on a small cluster.
 

@@ -171,7 +171,7 @@ oc wait kuadrant/kuadrant -n kuadrant-system --for=condition=Ready --timeout=180
 
 == Issue 2: The Kuadrant Operator Runs Close to Its Memory Limit
 
-Tracked as link:https://redhat.atlassian.net/browse/CONNLINK-1878[CONNLINK-1878^], filed on RHCL 1.4.3 where the limit was 300Mi and the memory growth came from repeated Wasm EnvoyFilter reconciles.
+Filed as link:https://redhat.atlassian.net/browse/CONNLINK-1878[CONNLINK-1878^] (now closed, fixes in RHCL 1.5.1) on RHCL 1.4.3, where the limit was 300Mi and the memory growth came from repeated Wasm EnvoyFilter reconciles.
 
 === Symptoms
 
@@ -203,6 +203,8 @@ oc patch subscription rhcl-operator -n openshift-operators --type=merge -p '{
 ----
 
 The RHCL 1.5 CSV contains only this one Deployment, so the setting does not touch Authorino, Limitador or the MCP controller, which the operator deploys on its own.
+
+RHCL 1.5.1 (December 2026) ships the kuadrant-operator memory fixes (upstream PRs #2398, EnvoyFilter determinism, and #2401, cache filtering). Upstream expects them to fix or at least reduce the problem, but this guide has not validated 1.5.1 yet. Keep the Subscription override on 1.4.x and 1.5.0, where the operator exceeds the 500Mi limit even on an idle cluster. On 1.5.1, check `oc adm top` under your normal load before you remove it.
 
 == Running the MCP Gateway Next to MaaS
 
@@ -278,4 +280,4 @@ Do this on a test cluster first.
 * Field reports that triggered this validation: RHCL 1.5 with {rhoai} 3.5.2 {maas} for the GA MCP Gateway, with operator memory pressure and an EnvoyFilter/Wasm reconcile loop when using the MCP Gateway. The memory issue reproduced (Issue 2). The loop did not reproduce on this setup with one `Kuadrant` instance, nor after adding a second one.
 * xref:13-openshift5.adoc#issue-2[Running MaaS on OpenShift 5, Issue 2]: on {ocp-short} 5 only `stable-1.5` is published.
 * link:https://redhat.atlassian.net/browse/RHOAIENG-103137[RHOAIENG-103137^]: docs request for an RHCL 1.5 support statement with {rhoai-short} 3.5.x and for {maas} and the MCP Gateway on one cluster.
-* link:https://redhat.atlassian.net/browse/RHOAIENG-98735[RHOAIENG-98735^]: MCP Gateway GA documentation, targeted at {rhoai-short} 3.6.
+* link:https://redhat.atlassian.net/browse/RHOAIENG-98735[RHOAIENG-98735^]: MCP Gateway GA documentation, shipped with {rhoai-short} 3.6.
