@@ -1141,36 +1141,6 @@ if should_run 3; then
         run_cmd oc annotate gateway maas-default-gateway -n openshift-ingress \
             security.opendatahub.io/authorino-tls-bootstrap="true" --overwrite
     fi
-    # odh-model-controller adds TLS to the gateway -> Authorino connection
-    # (EnvoyFilter <gateway>-authn-ssl) only if Authorino TLS is already on when
-    # it reconciles the Gateway, and it does not watch the Authorino CR. When the
-    # Gateway is created first (e.g. a retry after LimitadorNotReady skips the
-    # Kuadrant step), it is skipped for good and the gateway talks plaintext to
-    # Authorino: every MaaS call returns 500 "Internal Server Error.".
-    # Re-trigger the reconcile and fail if the EnvoyFilter does not show up.
-    AUTHORINO_TLS=$(oc get authorino authorino -n kuadrant-system \
-        -o jsonpath='{.spec.listener.tls.enabled}' 2>/dev/null || echo "")
-    if [ "$DRY_RUN" = false ] && [ "$AUTHORINO_TLS" = "true" ]; then
-        gateway_authorino_tls() {
-            oc get envoyfilter -n openshift-ingress \
-                -o jsonpath='{range .items[*]}{.spec.targetRefs[*].name}{"|"}{.spec.configPatches[*].patch.value.transport_socket.name}{"\n"}{end}' 2>/dev/null \
-                | grep -q '^maas-default-gateway|.*envoy.transport_sockets.tls'
-        }
-        if ! gateway_authorino_tls; then
-            log_step "Gateway has no TLS to Authorino yet, re-triggering odh-model-controller..."
-            oc annotate gateway maas-default-gateway -n openshift-ingress \
-                maas.opendatahub.io/tls-resync="$(date +%s)" --overwrite
-            for _ in $(seq 1 24); do
-                gateway_authorino_tls && break
-                sleep 5
-            done
-            if ! gateway_authorino_tls; then
-                log_error "No TLS EnvoyFilter for maas-default-gateway after 120s - MaaS calls will return 500. Check: oc logs -n redhat-ods-applications deploy/odh-model-controller | grep gateway-auth-bootstrap"
-                exit 1
-            fi
-        fi
-        log_info "Gateway -> Authorino TLS: configured"
-    fi
 fi
 
 # =============================================================================
@@ -1284,6 +1254,44 @@ if should_run 4; then
             else
                 log_warn "Tenant CR not Ready yet (status: ${TENANT_READY:-not found})"
             fi
+        fi
+    fi
+
+    # Gateway -> Authorino TLS. odh-model-controller adds it (EnvoyFilter
+    # <gateway>-authn-ssl) only if Authorino TLS is already on when it reconciles
+    # the Gateway, and it does not watch the Authorino CR. When the controller is
+    # already running and the Gateway is created first (e.g. a retry after
+    # LimitadorNotReady skips the Kuadrant step), the EnvoyFilter is never created,
+    # the gateway talks plaintext to Authorino and every MaaS call returns 500
+    # "Internal Server Error.". Any update on the annotated Gateway re-triggers the
+    # reconcile, so bump an annotation and fail if the EnvoyFilter does not show up.
+    gateway_authorino_tls() {
+        local efs
+        efs=$(oc get envoyfilter -n openshift-ingress \
+            -o jsonpath='{range .items[*]}{.spec.targetRefs[*].name}{"|"}{.spec.configPatches[*].patch.value.transport_socket.name}{"\n"}{end}' 2>/dev/null || true)
+        grep -q '^maas-default-gateway|.*envoy.transport_sockets.tls' <<< "$efs"
+    }
+    AUTHORINO_TLS=$(oc get authorino authorino -n kuadrant-system \
+        -o jsonpath='{.spec.listener.tls.enabled}' 2>/dev/null || echo "")
+    if [ "$DRY_RUN" = false ] && [ "$AUTHORINO_TLS" = "true" ] && \
+       oc get gateway maas-default-gateway -n openshift-ingress &>/dev/null; then
+        if ! oc get deployment odh-model-controller -n "$NAMESPACE" &>/dev/null; then
+            log_warn "odh-model-controller not found in $NAMESPACE - skipping Gateway -> Authorino TLS check"
+        elif ! gateway_authorino_tls; then
+            log_step "Gateway has no TLS to Authorino yet, re-triggering odh-model-controller..."
+            oc annotate gateway maas-default-gateway -n openshift-ingress \
+                maas.opendatahub.io/tls-resync="$(date +%s)" --overwrite
+            for _ in $(seq 1 24); do
+                gateway_authorino_tls && break
+                sleep 5
+            done
+            if ! gateway_authorino_tls; then
+                log_error "No TLS EnvoyFilter for maas-default-gateway after 120s - MaaS calls will return 500. Check: oc logs -n $NAMESPACE deploy/odh-model-controller | grep gateway-auth-bootstrap"
+                exit 1
+            fi
+            log_info "Gateway -> Authorino TLS: configured"
+        else
+            log_info "Gateway -> Authorino TLS: configured"
         fi
     fi
 
